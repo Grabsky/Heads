@@ -61,8 +61,12 @@ public class EntityLootEntry {
     @Getter(AccessLevel.PUBLIC)
     protected List<String> commands;
 
-    @Getter(AccessLevel.PUBLIC)
     private @UnknownNullability ItemStack item;
+
+    // Returns a copy of the item. Otherwise, item would become Material.AIR once it's picked up.
+    public @UnknownNullability ItemStack item() {
+        return (item != null) ? item.clone() : null;
+    }
 
     // This NamespacedKey is used to match any attacker or damage type.
     private static final NamespacedKey ANY = new NamespacedKey("minecraft", "any");
